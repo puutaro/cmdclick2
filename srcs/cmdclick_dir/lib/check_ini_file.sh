@@ -14,17 +14,16 @@ check_ini_file(){
 	local validate_err_message_body=""
 	if [ ! -e "${check_ini_file_path}" ]; then
 		validate_err_message_body+="file locate or name err ("${check_ini_file_path}")"
+	else
+		local ini_contents=$(cat "${check_ini_file_path}")
+    #セクションネームをチェック
+    validate_err_message_body+="$(\
+      ini_file_section_check \
+        "${validate_err_message_body}" \
+        "${ini_contents}" \
+    )"
 	fi
 	case "${validate_err_message_body}" in
-		"") local ini_contents=$(cat "${check_ini_file_path}")
-	;; esac
-	#セクションネームをチェック
-	validate_err_message_body+="$(\
-		ini_file_section_check \
-			"${validate_err_message_body}" \
-			"${ini_contents}" \
-	)"
-	case "${validate_err_message_body}" in 
 		"") return;;
 		*) ;; esac		
 
