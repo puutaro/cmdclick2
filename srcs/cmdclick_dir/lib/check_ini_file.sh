@@ -6,6 +6,8 @@ CHECK_INI_FILE_LIB_PATH="${LIB_DIR_PATH}/check_ini_file_lib"
 . "${CHECK_INI_FILE_LIB_PATH}/check_validate_err_dialog.sh"
 unset -v CHECK_INI_FILE_LIB_PATH
 
+set -euE
+
 check_ini_file(){
 	local check_ini_file_path="${1}"
 	local validate_err_message_head="\tvalidation err: "
